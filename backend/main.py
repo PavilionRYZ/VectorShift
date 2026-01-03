@@ -1,10 +1,20 @@
 from fastapi import FastAPI, Body
+from fastapi.middleware.cors import CORSMiddleware
 from collections import defaultdict, deque
 
 app = FastAPI()
 
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 @app.get("/")
-def root():
+def read_root():
     return {"Ping": "Pong"}
 
 @app.post("/pipelines/parse")
@@ -15,6 +25,7 @@ async def parse_pipeline(payload: dict = Body(...)):
     num_nodes = len(nodes)
     num_edges = len(edges)
 
+    # Build graph for DAG check
     graph = defaultdict(list)
     indegree = {n["id"]: 0 for n in nodes}
 
@@ -25,7 +36,6 @@ async def parse_pipeline(payload: dict = Body(...)):
             graph[source].append(target)
             indegree[target] = indegree.get(target, 0) + 1
 
-    # Kahn's algorithm
     q = deque([nid for nid in indegree if indegree[nid] == 0])
     visited = 0
     while q:
