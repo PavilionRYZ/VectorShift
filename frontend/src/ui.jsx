@@ -1,4 +1,3 @@
-// src/ui.jsx
 import { useCallback, useRef } from 'react';
 import ReactFlow, {
   Background,
@@ -35,7 +34,6 @@ const nodeTypes = {
 function Flow() {
   const reactFlowWrapper = useRef(null);
 
-  // Use individual hooks to avoid shallow comparison issues with functions
   const nodes = useStore((state) => state.nodes);
   const edges = useStore((state) => state.edges);
   const getNodeID = useStore((state) => state.getNodeID);
@@ -92,7 +90,7 @@ function Flow() {
         fitView
         fitViewOptions={{ padding: 0.2 }}
       >
-        <Background color="#e2e8f0" gap={16} />
+        <Background color="#5d358f" gap={16} />
         <Controls />
         <MiniMap pannable zoomable />
       </ReactFlow>
